@@ -1,0 +1,335 @@
+/* Todos los estilos están en index.html — este archivo está vacío intencionalmente */
+/* ============================================================
+   BIRTHDAY EXPERIENCE — style.css
+   Estética mística, neones y glassmorphism
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap');
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+html, body {
+    width: 100%; 
+    height: 100%; 
+    overflow: hidden; 
+    background: #000;
+    font-family: 'IM Fell English', 'Georgia', 'Times New Roman', serif;
+}
+
+/* ── Intro Scene ──────────────────────────────────────────── */
+#intro {
+    position: fixed; 
+    inset: 0; 
+    z-index: 100; 
+    overflow: hidden;
+    background: linear-gradient(180deg, #010612 0%, #030e28 25%, #061840 50%, #081e3a 75%, #040c1e 100%);
+}
+
+#starsCanvas, #rainCanvas, #particlesCanvas {
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%;
+}
+
+#rainCanvas { opacity: 0.5; }
+
+/* Auroras */
+.aurora { position: absolute; inset: 0; pointer-events: none; }
+.aurora-band {
+    position: absolute; 
+    width: 200%; 
+    height: 320px;
+    border-radius: 50%; 
+    filter: blur(70px); 
+    opacity: 0;
+    animation: auroraPulse 10s ease-in-out infinite;
+}
+.aurora-band:nth-child(1) {
+    top: 4%; left: -50%;
+    background: radial-gradient(ellipse, rgba(80,210,170,0.38) 0%, transparent 70%);
+    animation-delay: 0s;
+}
+.aurora-band:nth-child(2) {
+    top: 10%; left: -15%;
+    background: radial-gradient(ellipse, rgba(60,140,255,0.32) 0%, transparent 70%);
+    animation-delay: 2.5s; 
+    animation-duration: 12s;
+}
+.aurora-band:nth-child(3) {
+    top: 2%; left: 15%;
+    background: radial-gradient(ellipse, rgba(170,80,255,0.28) 0%, transparent 70%);
+    animation-delay: 5s; 
+    animation-duration: 14s;
+}
+
+@keyframes auroraPulse {
+    0%, 100% { opacity: 0; transform: translateX(0) scaleY(1); }
+    35% { opacity: 1; transform: translateX(4%) scaleY(1.12); }
+    65% { opacity: 0.65; transform: translateX(-3%) scaleY(0.93); }
+}
+
+.forest-far {
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    right: 0; 
+    height: 38%;
+    background: linear-gradient(180deg, transparent 0%, #010810 100%);
+    pointer-events: none;
+}
+
+/* ── Intro Text ───────────────────────────────────────────── */
+#introText {
+    position: absolute; 
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center; 
+    z-index: 10; 
+    pointer-events: none;
+    width: 90%; 
+    max-width: 700px;
+}
+
+.intro-line {
+    display: block; 
+    color: rgba(255,255,255,0);
+    font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+    font-style: italic; 
+    letter-spacing: 0.18em;
+    text-shadow: 0 0 30px rgba(140,200,255,0.9), 0 0 60px rgba(100,160,255,0.4);
+    margin-bottom: 0.7em; 
+    transition: color 2.2s ease;
+}
+
+.intro-line.visible { color: rgba(215,232,255,0.93); }
+
+#introTitle {
+    display: block; 
+    color: rgba(255,255,255,0);
+    font-size: clamp(2rem, 6.5vw, 4.2rem);
+    font-weight: normal; 
+    letter-spacing: 0.35em; 
+    text-transform: uppercase;
+    text-shadow: 0 0 40px rgba(255,200,140,0.95), 0 0 80px rgba(255,160,90,0.55), 0 0 130px rgba(255,110,70,0.3);
+    margin-top: 0.5em; 
+    margin-bottom: 1.3em; 
+    transition: color 2.8s ease;
+}
+
+#introTitle.visible { color: rgba(255,228,195,0.97); }
+
+#enterBtn {
+    display: inline-block; 
+    padding: 0.9em 3.5em;
+    border: 1px solid rgba(255,215,170,0.45);
+    background: rgba(255,195,140,0.07);
+    color: rgba(255,228,195,0.92);
+    font-family: inherit;
+    font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+    letter-spacing: 0.5em; 
+    text-transform: uppercase;
+    cursor: pointer; 
+    opacity: 0;
+    transition: opacity 1.8s ease, background 0.5s ease, box-shadow 0.5s ease, transform 0.4s ease;
+    backdrop-filter: blur(12px) saturate(1.5);
+    border-radius: 2px; 
+    position: relative; 
+    overflow: hidden; 
+    pointer-events: all;
+}
+
+#enterBtn.visible { opacity: 1; }
+
+#enterBtn:hover {
+    background: rgba(255,195,140,0.16);
+    border-color: rgba(255,215,170,0.7);
+    box-shadow: 0 0 28px rgba(255,195,140,0.5);
+    transform: scale(1.05) translateY(-1px);
+}
+
+/* ── Game World & Effects ─────────────────────────────────── */
+#gameWorld {
+    position: fixed; 
+    inset: 0; 
+    z-index: 50; 
+    overflow: hidden;
+    opacity: 0; 
+    transition: opacity 2.2s ease; 
+    background: #010510;
+}
+
+#gameWorld.visible { opacity: 1; }
+
+#skyCanvas, #gameCanvas {
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%;
+}
+
+/* EFECTO BLOOM: Esto hace que los colores del cometa brillen como la foto */
+#gameCanvas {
+    filter: contrast(1.1) brightness(1.1) saturate(1.3);
+}
+
+/* Scanlines cinemáticos */
+#gameWorld::after {
+    content: ''; 
+    position: absolute; 
+    inset: 0; 
+    z-index: 140;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,10,0.03) 2px, rgba(0,0,10,0.03) 4px);
+    pointer-events: none;
+}
+
+/* ── UI Elements (Messages & Secrets) ─────────────────────── */
+#messageBox {
+    position: fixed; 
+    bottom: 13%; 
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    z-index: 150; 
+    text-align: center; 
+    pointer-events: none;
+    opacity: 0; 
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    max-width: 620px; 
+    width: 90%;
+}
+
+#messageBox.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#messageInner {
+    display: inline-block; 
+    padding: 1.5em 3em;
+    background: rgba(3,10,28,0.85);
+    border: 1px solid rgba(140,195,255,0.2);
+    border-top: 1px solid rgba(180,220,255,0.3);
+    border-radius: 6px;
+    backdrop-filter: blur(20px) saturate(1.8);
+    box-shadow: 0 20px 60px rgba(0,0,20,0.6);
+}
+
+#messageText {
+    color: rgba(218,232,255,0.96);
+    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+    font-style: italic; 
+    line-height: 1.9;
+    text-shadow: 0 0 25px rgba(140,200,255,0.4);
+}
+
+#secretNotif {
+    position: fixed; 
+    top: 8%; 
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    z-index: 150; 
+    opacity: 0; 
+    transition: all 0.5s ease;
+}
+
+#secretNotif.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#secretText {
+    display: inline-block; 
+    padding: 0.7em 2.4em;
+    background: rgba(30,15,5,0.85);
+    border: 1px solid rgba(255,195,80,0.4);
+    color: rgba(255,218,140,0.95);
+    text-transform: uppercase; 
+    letter-spacing: 0.3em;
+    box-shadow: 0 0 25px rgba(255,180,60,0.2);
+}
+
+#secretsCounter {
+    position: fixed; 
+    top: 3%; 
+    right: 3%;
+    z-index: 150; 
+    opacity: 0; 
+    transition: opacity 1s ease;
+    color: rgba(255,218,140,0.6); 
+    font-size: 0.7rem;
+    letter-spacing: 0.2em; 
+    text-transform: uppercase;
+}
+
+#secretsCounter.show { opacity: 1; }
+
+#controlsHint {
+    position: fixed; 
+    bottom: 3.5%; 
+    left: 50%; 
+    transform: translateX(-50%);
+    z-index: 150; 
+    color: rgba(140,175,220,0.3); 
+    font-size: 0.65rem;
+    letter-spacing: 0.2em; 
+    text-transform: uppercase;
+}
+
+/* ── Touch Controls (Mobile) ────────────────────────────── */
+#touchControls {
+    position: fixed; 
+    bottom: 5%; 
+    left: 0; 
+    right: 0;
+    display: none; 
+    justify-content: space-between; 
+    padding: 0 6%; 
+    z-index: 160;
+}
+
+#touchControls.show { display: flex; }
+
+.touch-btn {
+    width: 65px; 
+    height: 65px; 
+    border-radius: 50%;
+    background: rgba(100,160,255,0.1); 
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: #fff;
+    backdrop-filter: blur(8px);
+}
+
+#touchJump {
+    position: fixed; 
+    bottom: 5%; 
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 65px; 
+    height: 65px; 
+    border-radius: 50%;
+    background: rgba(255,180,100,0.1); 
+    border: 1px solid rgba(255,255,255,0.2);
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    color: #fff; 
+    z-index: 160;
+}
+
+#touchJump.show { display: flex; }
+
+/* ── Transition Overlay ─────────────────────────────────── */
+#transitionOverlay {
+    position: fixed; 
+    inset: 0; 
+    z-index: 200;
+    background: #000; 
+    opacity: 0; 
+    pointer-events: none;
+    transition: opacity 1.6s ease;
+}
+
+#transitionOverlay.fade-in { opacity: 1; pointer-events: all; }
